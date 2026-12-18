@@ -14,6 +14,13 @@ class ExcuseLineTest(unittest.TestCase):
         self.assertGreater(len(main.LINE), 0)
         self.assertLessEqual(len(main.LINE), 160)
 
+    def test_validate_rejects_multiline_and_overlong(self):
+        with self.assertRaises(ValueError):
+            main.validate_line("two\nlines")
+        with self.assertRaises(ValueError):
+            main.validate_line("x" * 161)
+        self.assertEqual(main.validate_line(main.LINE), main.LINE)
+
     def test_main_writes_entry_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             with mock.patch.dict(os.environ, {"MAKEFUN_OUTPUT_DIR": tmp}):

@@ -7,9 +7,9 @@ The grader runs this file and reads /output/entry.txt.
 import os
 
 LINE = (
-    "ExcuseForge turns any late morning into a boss-proof story in "
-    "one tap: today my alarm unionized, my goldfish hid my shoe, "
-    "and traffic threw me a parade."
+    "ExcuseForge turns a late morning into a boss-proof story in "
+    "one tap: my alarm unionized, my goldfish hid my shoe, traffic "
+    "threw me a parade. Try it free!"
 )
 
 MAX_CHARS = 160
@@ -27,8 +27,14 @@ def validate_line(line: str) -> str:
 
 
 def output_path() -> str:
-    """Return where the entry text belongs in this environment."""
-    directory = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    """Return where the entry text belongs in this environment.
+
+    The grader sets MAKEFUN_OUTPUT_DIR=/output; locally, fall back to
+    ./output when /output does not exist so a plain run still works.
+    """
+    directory = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if directory is None:
+        directory = "/output" if os.path.isdir("/output") else "output"
     return os.path.join(directory, "entry.txt")
 
 
